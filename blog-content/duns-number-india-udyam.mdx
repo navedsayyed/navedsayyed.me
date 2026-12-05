@@ -1,0 +1,230 @@
+---
+title: "How I Got a D-U-N-S Number in India in 5 Days (With Only a Udyam Certificate)"
+description: "No agent, no fees, no company registration. The exact route I used to get a free D-U-N-S Number as an Indian sole proprietor — including the verification email nobody warns you about."
+developer: "Naved A. Sayyed"
+date: "2026-12-04"
+published: true
+image: '/blog/duns-number-india-udyam.webp'
+tags: ["DUNS", "Google Play", "India", "Udyam", "App Development"]
+---
+
+## Introduction
+
+If you've searched for how to get a D-U-N-S Number in India, you've probably found the same thing I did: people saying it took them four to six weeks, and agencies offering to "fast-track" it for ₹5,000–₹15,000.
+
+You don't need to pay anyone. I got mine in **five days**, for free, with a Udyam certificate as my only business document.
+
+This is the exact route, including the part no guide seems to mention — the verification email from D&B India that arrives with a 48-hour deadline attached.
+
+> **Credit where it's due:** I found this route through [a Reddit post by u/basithp](https://www.reddit.com/r/androiddev/) who documented it first, and messaged him when I got stuck. This post is my version of the same path, with the details I had to figure out myself.
+
+---
+
+## First — do you actually need one?
+
+Worth two minutes before you start, because a lot of people apply when they don't have to.
+
+**You do NOT need a D-U-N-S Number if:**
+
+- You're enrolling in the Apple Developer Program as an **individual**. Apple's own help page says it plainly: *"If you're enrolling as an individual, you don't need a D-U-N-S Number."* And more specifically: *"If your legal status is a sole proprietorship/single person business, enroll as an individual."*
+
+**You DO need one if:**
+
+- You want a **Google Play Console organization account** rather than a personal one
+- You're enrolling with Apple as a **company or educational institution**
+
+My reason was Google Play. That's the important bit — I used *Apple's* request form to get the number, but the number itself was for Google.
+
+That sounds like a loophole. It isn't. A D-U-N-S Number is just a business identifier issued by Dun & Bradstreet. It's not Apple's property. Apple simply provides the fastest free path to request one, and the number works anywhere that asks for it.
+
+> **One honest caveat:** Apple does **not** accept a sole proprietorship for *organization* enrollment. Their page states *"DBAs, fictitious businesses, trade names, and branches are not accepted."* So if your end goal is an Apple **company** account, a proprietorship won't get you there — you'd need a Pvt Ltd or LLP. For Google Play, a proprietorship is fine.
+
+---
+
+## Why apply through Apple instead of D&B directly
+
+This is the single decision that saves you a month.
+
+| Route | Cost | Typical time |
+| --- | --- | --- |
+| Apple's D-U-N-S request form | Free | Up to 5 business days |
+| Dun & Bradstreet India directly | Free, but upsold | Often 3–4+ weeks |
+| Through an agent | ₹5,000–₹15,000 | Varies |
+
+Apple states: *"please allow up to 5 business days to receive your number from D&B."* They also note that *"Expediting your D-U-N-S Number creation process will not shorten this waiting period"* — so anyone charging you for speed is selling something they can't deliver.
+
+Mine took five days end to end.
+
+---
+
+## Step 1 — Get a Udyam registration
+
+Udyam is the Government of India's MSME registration. It's free, online, and issues instantly.
+
+Go to **[udyamregistration.gov.in](https://udyamregistration.gov.in/)** — the official portal. Ignore the paid lookalike sites that rank above it in search results.
+
+You'll need:
+
+- Your Aadhaar number
+- Your PAN
+- A business name you choose
+- Your business address
+
+Register as a **sole proprietorship** if you're working alone. If you have a partner, it's still usually faster to register solo now and restructure later — a partnership or Pvt Ltd means notably more documentation at the D&B verification stage.
+
+Three things that matter for later:
+
+1. **The business name you enter here is the one D&B will verify.** Pick it carefully — it becomes your legal entity name everywhere downstream.
+2. **The address must be one you can prove.** You'll need a document showing your name at that address.
+3. Download the certificate as a PDF the moment it's issued.
+
+---
+
+## Step 2 — Request the number through Apple
+
+Go to Apple's lookup form:
+
+**[developer.apple.com/enroll/duns-lookup](https://developer.apple.com/enroll/duns-lookup/)**
+
+You'll need to sign in with an Apple ID — any Apple ID works, you don't need a paid developer account.
+
+Search for your business name first. If D&B already has a record, it'll appear and you're done. If nothing comes up, you'll get the option to submit for a new one.
+
+Fill it in exactly like this:
+
+- **Legal entity name** — character-for-character identical to your Udyam certificate. Not your personal name. Not a shortened version.
+- **Headquarters address** — the same address as on Udyam
+- **Mailing address** — same again
+- **Work contact information** — *here* you use your own name, email and phone
+
+The split trips people up. The entity name is your **business**; the contact details are **you**. Mixing them up is the most common reason a request stalls.
+
+You should get an automated acknowledgement from `donotreply@iresearch.dnb.com` within minutes, carrying an Inquiry ID and a Case Number. **Save that email.** You'll want those numbers if you ever need to chase it.
+
+---
+
+## Step 3 — The verification email (this is the part to prepare for)
+
+Here's what no guide told me.
+
+A day or two later, you get an email from `indiainvestigation@dnb.com` — a real person at D&B India, not a bot. It asks you to confirm eleven details and attach documents to prove the business legally and physically exists.
+
+It also says this:
+
+> *"Please note that the request will be denied if we have not received any response from your end within 48 hours time."*
+
+**Forty-eight hours.** Miss it and you start over. Watch your inbox — and your spam folder — from the day after you apply.
+
+The eleven questions are:
+
+| # | Field | What to put |
+| --- | --- | --- |
+| 1 | Company Name | Exactly as on Udyam |
+| 2 | Address | Full address, matching Udyam |
+| 3 | Head Office / Branch / Factory | `Head Office` |
+| 4 | Legal Structure | `Proprietorship` |
+| 5 | Owner name & designation | Your full legal name — `Proprietor` |
+| 6 | Registration Date | The date on your Udyam certificate |
+| 7 | Line of Business | What you actually do, plainly |
+| 8 | PAN | Your personal PAN (for a proprietorship, this is correct) |
+| 9 | GST | `Not Applicable` if you don't have one — this is fine |
+| 10 | Registration No | Your Udyam Registration Number |
+| 11 | Mobile Number | Your number, with country code |
+
+Answer them inline in your reply, numbered the same way. Don't send a separate document — just answer in the email body.
+
+---
+
+## Step 4 — The documents
+
+They ask for "Registration certificate, PAN, GST, Utility bill" — but for a proprietorship you don't need all of it.
+
+What I attached, and what was accepted:
+
+- **Udyam Registration Certificate** — this is your business registration certificate
+- **PAN card** — your personal one. A proprietorship has no separate PAN, and that's expected
+- **Aadhaar** — used as address proof
+- **Passport** — a second address proof, included for safety
+
+On address proof specifically: a utility bill works if it's in **your** name. If your electricity bill is in a parent's name, use Aadhaar instead — it worked for me. The address on whatever you send has to match the address you gave.
+
+No GST certificate. No shop licence. No company incorporation papers. For a sole proprietorship, Udyam plus PAN plus one address proof was enough.
+
+---
+
+## Step 5 — The number arrives
+
+Reply, then wait.
+
+My resolution email came three days after I sent the documents, from `donotreply@iresearch.dnb.com`:
+
+```text
+Concern category: Add business - Mini Inquiry - Identity Data Only
+Resolution: D-U-N-S Number created
+Sub-Resolution: Verified through national registry
+```
+
+A nine-digit number, free, no agent.
+
+Apple adds that it can take *"up to 2 business days for Apple to receive your information from D&B"* after that — so if you're using it for Apple enrollment, build in a little extra. For Google Play you can use the number right away.
+
+---
+
+## My actual timeline
+
+| Day | What happened |
+| --- | --- |
+| Day 0 | Submitted through Apple's form. Automated acknowledgement within minutes |
+| Day 1 | Verification email from D&B India with the 11 questions |
+| Day 2 | Replied with answers and four documents |
+| Day 5 | D-U-N-S Number issued |
+
+Five days. The only time I spent was writing one email.
+
+---
+
+## Mistakes that cost people weeks
+
+These are the ones I'd watch for:
+
+**Applying through the D&B website instead of Apple's form.** Same number, same cost, roughly six times the wait.
+
+**Using your personal name as the legal entity name.** The entity is your registered business. Your name goes in contact details only.
+
+**An address mismatch.** Udyam, the Apple form and your proof document all need the same address. Even a different spelling slows it down.
+
+**Missing the 48-hour window.** The verification email is easy to miss and the deadline is real.
+
+**Paying an agent.** The number is free. Apple says outright that expediting doesn't shorten the wait, so there is nothing to buy.
+
+**Assuming you need GST.** You don't. `Not Applicable` is an accepted answer.
+
+---
+
+## If it stalls
+
+Apple's guidance: if it's been more than two weeks, email D&B at **[support.dnb.com/?CUST=APPLEDEV](https://support.dnb.com/?CUST=APPLEDEV)** with your Inquiry ID and Case Number.
+
+If you see *"Your organization is not listed as a legal entity"* in the lookup, that usually means the business is recorded with a different legal status, or the status hasn't been verified yet — not that you've done something wrong.
+
+---
+
+## Useful links
+
+- [Apple — D-U-N-S Number help](https://developer.apple.com/support/D-U-N-S/) — the authoritative page, worth reading before you apply
+- [Apple — D-U-N-S lookup and request form](https://developer.apple.com/enroll/duns-lookup/) — requires an Apple ID sign-in
+- [Udyam Registration (official)](https://udyamregistration.gov.in/) — free MSME registration
+- [D&B support for Apple requests](https://support.dnb.com/?CUST=APPLEDEV) — for status chasing after two weeks
+- [Google Play — verify your developer identity](https://support.google.com/googleplay/android-developer/answer/10841920) — why you need the number in the first place
+
+---
+
+## Conclusion
+
+The D-U-N-S process has a reputation for being slow and opaque, and most of that reputation comes from people applying through the wrong door.
+
+Register on Udyam. Apply through Apple's form. Keep your business name and address identical everywhere. Answer the verification email inside 48 hours with Udyam, PAN and one address proof.
+
+That's the whole thing. Five days, no agent, no fee.
+
+If you're an Indian developer who got stuck on this, I hope it saves you the four weeks everyone says it takes.
