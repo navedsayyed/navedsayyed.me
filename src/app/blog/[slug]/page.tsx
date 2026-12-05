@@ -40,7 +40,10 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
   const modifiedTime = post.frontmatter.updatedDate ?? post.frontmatter.date;
 
   return {
-    title: post.frontmatter.title,
+    // `absolute` drops the "| Naved A. Sayyed" suffix the root layout appends. Post titles are
+    // long and informational: with the suffix this one hit 74 characters, so Google truncated it
+    // to a dangling "… | N…" in the SERP, which suppressed clicks at page-one positions.
+    title: { absolute: post.frontmatter.title },
     description: post.frontmatter.description,
     keywords: post.frontmatter.tags || [],
     authors: [{ name: post.frontmatter.developer }],
