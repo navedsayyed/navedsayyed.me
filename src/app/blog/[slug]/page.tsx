@@ -53,7 +53,9 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
       publishedTime: post.frontmatter.date,
       modifiedTime,
       authors: [post.frontmatter.developer],
-      images: [{ url: imageUrl, width: 1200, height: 630 }],
+      // No hardcoded width/height: cover images are per-post and not all 1200x630, and
+      // declaring the wrong size makes platforms crop badly. They measure the file anyway.
+      images: [{ url: imageUrl }],
     },
     twitter: {
       card: "summary_large_image",
