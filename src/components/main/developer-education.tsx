@@ -54,6 +54,9 @@ const DeveloperEducation = () => {
                     </span>
                   </div>
                   <p className="text-sm text-muted-foreground">{education.degree}</p>
+                  {education.grade && (
+                    <p className="font-mono text-xs text-foreground/70">{education.grade}</p>
+                  )}
                   <div className="flex items-start gap-1.5 text-sm text-muted-foreground">
                     <MapPin className="mt-[3px] size-3.5 shrink-0" />
                     <span>{education.location}</span>

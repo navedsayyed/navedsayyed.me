@@ -2,6 +2,34 @@ import type { Experience } from "@/types";
 
 export const ExperienceData: Experience[] = [
   {
+    company: "Independent — Product Development",
+    // Working for myself, so the mark here is me — not one of the products, which would
+    // read as though TailorMart were the employer.
+    logo: "/navedsayyed.webp",
+    designation: "Full-Stack & Mobile Developer",
+    type: "Freelance",
+    startDate: "07.2026",
+    endDate: "Present",
+    isCurrent: true,
+    description: [
+      "Design and ship multi-tenant SaaS platforms end to end — architecture, backend, frontend, mobile, deployment and the operational tooling that keeps them running.",
+      "TurnDesk — WhatsApp appointment booking for clinics, on Meta's official WhatsApp Business Platform. Live at turndesk.in, with a marketing site built to rank.",
+      "SalonOS — a salon front-desk platform giving each salon its own Cloudflare Durable Object, so tenant isolation holds as a property of the architecture rather than a rule every query must follow.",
+      "Restro — a restaurant platform serving POS, kitchen display, waiter app, guest QR menu and platform admin from one backend, self-hosted so running costs stay predictable.",
+      "TailorMart — a B2B marketplace for tailoring supplies, operated as a registered business with Udyam MSME registration and a D-U-N-S Number.",
+      "Treat search as part of shipping, not an afterthought: structured data, generated sitemaps, Core Web Vitals and a keyword map per product. Grew this site's search traffic roughly threefold in a month by fixing what the data showed — titles being truncated in results, and pages Google had never been given a reason to crawl.",
+      "Comfortable owning a product from empty repository to live domain: architecture, backend, frontend, mobile, deployment, and the operational tooling that keeps it running.",
+    ],
+    skills: [
+      { name: "TypeScript", icon: "/tech-icon/typescript.svg" },
+      { name: "React Native", icon: "/tech-icon/react.svg" },
+      { name: "Next.js", icon: "/tech-icon/nextjs.svg", hasDarkIcon: true },
+      { name: "Node.js", icon: "/tech-icon/nodejs.svg" },
+      { name: "PostgreSQL", icon: "/tech-icon/postgresql.svg" },
+      { name: "Cloudflare", icon: "/tech-icon/cloudflare.svg" },
+    ],
+  },
+  {
     company: "11 BRD, Indian Air Force Station, Ojhar",
     logo: "/company/airforce.png",
     designation: "Data Management & Production Monitoring Intern",

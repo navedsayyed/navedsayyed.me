@@ -6,6 +6,7 @@ import DeveloperExperience from "@/components/main/developer-experience";
 import DeveloperGitContribution from "@/components/main/developer-git-contribution";
 import DeveloperIntro from "@/components/main/developer-intro";
 import DeveloperProjects from "@/components/main/developer-projects";
+import DeveloperSeo from "@/components/main/developer-seo";
 import DeveloperStack from "@/components/main/developer-stack";
 import { DeveloperDetails } from "@/dev-constants/details";
 import { ProjectsData } from "@/dev-constants/projects";
@@ -85,6 +86,7 @@ const Page = () => {
         <DeveloperIntro />
         <DeveloperProjects />
         <DeveloperExperience />
+        <DeveloperSeo />
         <DeveloperEducation />
         <DeveloperGitContribution />
         <DeveloperStack />

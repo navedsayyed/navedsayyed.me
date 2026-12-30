@@ -40,6 +40,13 @@ export const TechStackGroups: StackGroup[] = [
   {
     label: "Backend & Data",
     items: [
+      { name: "Cloudflare Workers", icon: "/tech-icon/cloudflare.svg" }, // SalonOS, LinkGateway, Gymate
+      { name: "Durable Objects", icon: "/tech-icon/cloudflare.svg" }, // SalonOS: one per salon
+      { name: "D1", icon: "/tech-icon/cloudflare.svg" }, // LinkGateway
+      { name: "R2", icon: "/tech-icon/cloudflare.svg" }, // SalonOS photos and backups
+      { name: "Express.js", icon: "/tech-icon/expressjs.svg", hasDarkIcon: true }, // TurnDesk, Restro
+      { name: "Prisma", icon: "/tech-icon/prisma.svg", hasDarkIcon: true }, // TurnDesk, ScholarVale
+      { name: "Socket.IO" }, // Restro: kitchen display and floor realtime
       { name: "Supabase", icon: "/tech-icon/supabase.svg" }, // Snap2Fix, Grievance, Blood-O
       { name: "PostgreSQL", icon: "/tech-icon/postgresql.svg" },
       { name: "Row Level Security" }, // Snap2Fix + Blood-O auth model
@@ -67,6 +74,9 @@ export const TechStackGroups: StackGroup[] = [
       { name: "Vercel", icon: "/tech-icon/vercel.svg", hasDarkIcon: true },
       { name: "Postman", icon: "/tech-icon/postman.svg" },
       { name: "Figma", icon: "/tech-icon/figma.svg" },
+      { name: "Docker" }, // Restro and ScholarVale are Docker-native
+      { name: "nginx" }, // Restro reverse proxy
+      { name: "Caddy" }, // Restro automatic HTTPS
       { name: "Biome" },
     ],
   },

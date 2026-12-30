@@ -6,7 +6,7 @@ export const DeveloperDetails: DeveloperConfig = {
   designation: "Full-Stack & Mobile Developer",
   portfolio: "https://navedsayyed.me",
   email: "navedas9356@gmail.com",
-  bio: "Hi World, I'm Naved A. Sayyed, a full-stack and mobile app developer from India passionate about building scalable and user-friendly applications. I specialize in React, React Native, Next.js, and TypeScript, focusing on clean architecture, performance, and modern UI/UX to create reliable web and mobile solutions.",
+  bio: "I build multi-tenant SaaS end to end — four so far, for salons, clinics, schools and restaurants. Each one taken from an empty repository to a live domain: architecture, backend, mobile, deployment, and the operational work that keeps a product running once real people depend on it. Mostly TypeScript, React Native and Next.js, on PostgreSQL and Cloudflare Workers. Computer Engineering graduate, based in Nashik.",
   avatar: "/navedsayyed.webp",
   resume: "https://navedsayyed.me/navedsayyed.pdf",
   socialLinks: [
@@ -81,12 +81,14 @@ export const DeveloperDetails: DeveloperConfig = {
   },
   education: [
     {
-      degree: "Bachelor of Computer Engineering",
+      degree: "Bachelor of Engineering, Computer Engineering",
       institution: "Guru Gobind Singh College of Engineering and Research Centre",
       logo: "/education/gcoerc.png",
       startDate: "2022",
       endDate: "2026",
       location: "Nashik, Maharashtra, India",
+      // Savitribai Phule Pune University, 170/170 credits, Summer 2026.
+      grade: "CGPA 8.64 · First Class with Distinction",
     },
     {
       degree: "Higher Secondary Education (10+2)",
