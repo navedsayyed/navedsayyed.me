@@ -34,9 +34,19 @@ export interface DeveloperConfig {
     logo: string;
     endDate: string;
     location: string;
+    /** Shown beside the degree when present, e.g. "CGPA 8.64 · First Class with Distinction". */
+    grade?: string;
   }>;
 }
+/**
+ * Governs how prominently a project is shown.
+ * "product" — platforms I build and run. "client" — delivered for someone who paid for it.
+ * "earlier" — college and learning work, kept because the progression is worth seeing.
+ */
+export type ProjectCategory = "product" | "client" | "earlier";
+
 export interface Projects {
+  category: ProjectCategory;
   icon: string;
   title: string;
   tagline: string;
@@ -79,4 +89,25 @@ export interface StackItem {
 export interface StackGroup {
   label: string;
   items: Array<StackItem>;
+}
+
+export interface SeoMetric {
+  label: string;
+  value: string;
+  /** Optional "from X" comparison shown under the value. */
+  note?: string;
+}
+
+export interface SeoCase {
+  slug: string;
+  site: string;
+  url: string;
+  period?: string;
+  headline: string;
+  summary: string;
+  metrics: Array<SeoMetric>;
+  work: Array<string>;
+  /** Paths under /public/seo. Crop out anything private before adding one. */
+  screenshots?: Array<string>;
+  screenshotNote?: string;
 }
