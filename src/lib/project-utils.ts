@@ -46,3 +46,31 @@ export const PROJECT_LANGUAGES = new Set([
   "Kotlin",
   "C++",
 ]);
+
+/**
+ * Work grouped by how much weight it should carry on the page.
+ *
+ * Order matters: a reader who only looks at the first group should still come away with an
+ * accurate picture, so the platforms come first and the student work last.
+ */
+export const PROJECT_GROUPS = [
+  {
+    category: "product" as const,
+    label: "Products",
+    description: "Multi-tenant platforms I designed, built and run.",
+  },
+  {
+    category: "client" as const,
+    label: "Client work",
+    description: "Delivered for businesses, from brief to live site.",
+  },
+  {
+    category: "earlier" as const,
+    label: "Earlier projects",
+    description: "College and learning work, from before the platforms.",
+  },
+];
+
+export function getProjectsByCategory(category: Projects["category"]) {
+  return ProjectsData.filter((project) => project.category === category);
+}

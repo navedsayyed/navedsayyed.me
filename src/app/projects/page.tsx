@@ -1,12 +1,11 @@
-import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import PageShellWrapper from "@/components/layouts/page-shell";
 import ShellWrapper from "@/components/layouts/shell-wrapper";
+import ProjectCompactCard from "@/components/main/project-compact-card";
+import ProjectRow from "@/components/main/project-row";
 import { DeveloperDetails } from "@/dev-constants/details";
 import { ProjectsData } from "@/dev-constants/projects";
-import { getProjectSlug } from "@/lib/project-utils";
+import { getProjectSlug, getProjectsByCategory, PROJECT_GROUPS } from "@/lib/project-utils";
 
 const siteUrl = DeveloperDetails.portfolio.replace(/\/$/, "");
 
@@ -103,53 +102,44 @@ const ProjectsPage = () => {
         </ShellWrapper>
 
         <ShellWrapper wide>
-          <div className="px-2 pb-16">
-            {ProjectsData.map((project) => (
-              <Link
-                key={project.title}
-                href={`/projects/${getProjectSlug(project)}`}
-                className="group flex items-start justify-between gap-4 border-t py-5 transition-colors first:border-t-0 first:pt-0 hover:bg-muted/30"
-              >
-                <div className="flex min-w-0 flex-1 gap-3.5">
-                  <div className="mt-0.5 flex aspect-square h-11 shrink-0 items-center justify-center rounded-lg border bg-muted">
-                    <Image
-                      src={project.icon}
-                      alt={`${project.title} project icon`}
-                      width={36}
-                      height={36}
-                      sizes="36px"
-                      className="h-9 w-9 rounded object-cover"
-                    />
+          <div className="flex flex-col gap-10 px-2 pb-16">
+            {PROJECT_GROUPS.map((group) => {
+              const projects = getProjectsByCategory(group.category);
+              if (projects.length === 0) return null;
+
+              return (
+                <section key={group.category} aria-labelledby={`projects-${group.category}`}>
+                  <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <h2
+                      id={`projects-${group.category}`}
+                      className="font-mono text-xs uppercase tracking-[0.14em] text-foreground"
+                    >
+                      {group.label}
+                    </h2>
+                    <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                      {projects.length}
+                    </span>
                   </div>
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <h2 className="text-[15px] font-medium text-foreground group-hover:underline">
-                        {project.title}
-                      </h2>
-                      {project.date && (
-                        <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                          {new Date(project.date).getFullYear()}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {project.tagline}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.techStack.slice(0, 5).map((tech) => (
-                        <span
-                          key={tech.name}
-                          className="rounded border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
-                        >
-                          {tech.name}
-                        </span>
+                  <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+                    {group.description}
+                  </p>
+
+                  {group.category === "earlier" ? (
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      {projects.map((project) => (
+                        <ProjectCompactCard key={project.title} project={project} />
                       ))}
                     </div>
-                  </div>
-                </div>
-                <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
-              </Link>
-            ))}
+                  ) : (
+                    <div className="flex flex-col">
+                      {projects.map((project) => (
+                        <ProjectRow key={project.title} project={project} />
+                      ))}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
           </div>
         </ShellWrapper>
       </PageShellWrapper>

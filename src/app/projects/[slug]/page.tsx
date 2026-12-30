@@ -99,12 +99,13 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
   const siteUrl = DeveloperDetails.portfolio.replace(/\/$/, "");
   const projectUrl = `${siteUrl}/projects/${slug}`;
 
-  const currentIndex = ProjectsData.findIndex((p) => getProjectSlug(p) === slug);
-  const previousProject = currentIndex > 0 ? ProjectsData[currentIndex - 1] : null;
-  const nextProject =
-    currentIndex >= 0 && currentIndex < ProjectsData.length - 1
-      ? ProjectsData[currentIndex + 1]
-      : null;
+  /*
+   * "Live demo" is only honest for the student work. The platforms and client sites are
+   * running businesses, and calling one a demo reads as though it were a mock-up.
+   */
+  const liveLinkLabel = project.category === "earlier" ? "Live demo" : "Visit site";
+  const isPlayStoreLink = project.apkLink?.includes("play.google.com") ?? false;
+  const appLinkLabel = isPlayStoreLink ? "Google Play" : "Download APK";
 
   const softwareJsonLd = {
     "@context": "https://schema.org",
@@ -220,7 +221,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
                   <Button asChild variant="outline" size="sm" className="rounded-md">
                     <Link href={project.liveLink} target="_blank" rel="noreferrer noopener">
                       <ExternalLink className="h-4 w-4" />
-                      <span>Live Demo</span>
+                      <span>{liveLinkLabel}</span>
                     </Link>
                   </Button>
                 )}
@@ -228,8 +229,12 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
                 {project.apkLink && (
                   <Button asChild variant="outline" size="sm" className="rounded-md">
                     <Link href={project.apkLink} target="_blank" rel="noreferrer noopener">
-                      <Download className="h-4 w-4" />
-                      <span>Download APK</span>
+                      {isPlayStoreLink ? (
+                        <ExternalLink className="h-4 w-4" />
+                      ) : (
+                        <Download className="h-4 w-4" />
+                      )}
+                      <span>{appLinkLabel}</span>
                     </Link>
                   </Button>
                 )}
@@ -307,34 +312,12 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
         </article>
       </ShellWrapper>
 
-      {/* Adjacent projects — a dead end here sends people back to the tab bar. */}
+      {/* No previous/next between projects. Most readers arrive from search on one
+          specific project, so a sequence they were never in reads as filler — these two
+          exits are the only onward moves that mean anything from here. */}
       <ShellWrapper wide>
-        <nav aria-label="More projects" className="px-2 pb-16">
-          <div className="grid gap-3 border-t pt-6 sm:grid-cols-2">
-            {[previousProject, nextProject].map((adjacent, index) =>
-              adjacent ? (
-                <Link
-                  key={adjacent.title}
-                  href={`/projects/${getProjectSlug(adjacent)}`}
-                  className={`group rounded-lg border p-4 transition-colors hover:bg-muted/40 ${
-                    index === 1 ? "sm:text-right" : ""
-                  }`}
-                >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                    {index === 0 ? "← Previous" : "Next →"}
-                  </span>
-                  <p className="mt-1 text-[15px] font-medium text-foreground group-hover:underline">
-                    {adjacent.title}
-                  </p>
-                  <p className="mt-0.5 text-sm text-muted-foreground">{adjacent.tagline}</p>
-                </Link>
-              ) : (
-                <div key={`empty-${index === 0 ? "prev" : "next"}`} className="hidden sm:block" />
-              )
-            )}
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-2">
+        <nav aria-label="More work" className="px-2 pb-16">
+          <div className="flex flex-wrap gap-2 border-t pt-6">
             <Button asChild variant="outline" size="sm" className="rounded-md">
               <Link href="/projects">All projects</Link>
             </Button>

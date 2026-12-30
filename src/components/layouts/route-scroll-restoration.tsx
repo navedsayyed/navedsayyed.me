@@ -9,7 +9,18 @@ const SHOULD_RESTORE_HOME_SCROLL_KEY = "portfolio-restore-home-scroll";
 const SHOULD_RESTORE_HOME_SCROLL_STATE_KEY = "__portfolioRestoreHomeScroll";
 const BLOG_PATH = "/blog";
 const HOME_PATH = "/";
-const PROJECT_PATH_PREFIX = "/projects/";
+/*
+ * Detail routes reached from the home page. They open at the top, and returning to home
+ * restores the scroll position you left from. Add a prefix here when a new section gets
+ * its own detail pages — otherwise that section's links silently keep the home scroll
+ * position on the way in and restore nothing on the way back.
+ */
+const HOME_DETAIL_PATH_PREFIXES = ["/projects/", "/search/"] as const;
+
+function isHomeDetailPath(pathname: string | null) {
+  if (!pathname) return false;
+  return HOME_DETAIL_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+}
 
 function isBlogPostPath(pathname: string) {
   return pathname.startsWith(`${BLOG_PATH}/`);
@@ -17,7 +28,7 @@ function isBlogPostPath(pathname: string) {
 
 function shouldOpenFreshAtTop(pathname: string, previousPathname: string | null) {
   return (
-    (pathname.startsWith(PROJECT_PATH_PREFIX) && previousPathname === HOME_PATH) ||
+    (isHomeDetailPath(pathname) && previousPathname === HOME_PATH) ||
     (pathname === BLOG_PATH && !isBlogPostPath(previousPathname ?? "")) ||
     (isBlogPostPath(pathname) && (previousPathname === HOME_PATH || previousPathname === BLOG_PATH))
   );
@@ -27,7 +38,7 @@ function shouldRestoreHome(pathname: string, previousPathname: string | null) {
   return (
     pathname === HOME_PATH &&
     Boolean(
-      previousPathname?.startsWith(PROJECT_PATH_PREFIX) ||
+      isHomeDetailPath(previousPathname) ||
         previousPathname === BLOG_PATH ||
         (previousPathname && isBlogPostPath(previousPathname))
     )
