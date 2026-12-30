@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { DeveloperDetails } from "@/dev-constants/details";
 import { ProjectsData } from "@/dev-constants/projects";
+import { SeoCases } from "@/dev-constants/seo";
 import { getAllBlogPosts } from "@/lib/markdown";
 import { getProjectSlug } from "@/lib/project-utils";
 
@@ -59,7 +60,14 @@ export const generateSitemap = (): MetadataRoute.Sitemap => {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...projectEntries, ...postEntries];
+  const searchEntries: MetadataRoute.Sitemap = SeoCases.map((item) => ({
+    url: `${siteUrl}/search/${item.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticEntries, ...projectEntries, ...searchEntries, ...postEntries];
 };
 
 export const generateRobots = (): MetadataRoute.Robots => {
