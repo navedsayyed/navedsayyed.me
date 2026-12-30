@@ -70,20 +70,30 @@ const personJsonLd = {
   sameAs: DeveloperDetails.socialLinks.map((link) => link.url),
   // What Google uses to understand what this person actually does. Kept in step with the
   // stack section — every entry here ships in a real project.
+  // Mirrors the stack section. Listing anything here that the site cannot back up
+  // invites a mismatch between the structured data and the page itself.
   knowsAbout: [
-    "React Native",
-    "Expo",
+    "TypeScript",
     "React",
     "Next.js",
-    "TypeScript",
-    "Supabase",
-    "PostgreSQL",
+    "React Native",
+    "Expo",
     "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "Prisma",
+    "Supabase",
     "Python",
     "FastAPI",
+    "Cloudflare Workers",
+    "Durable Objects",
+    "Docker",
+    "Multi-Tenant SaaS Architecture",
+    "WhatsApp Business Platform",
     "Mobile App Development",
     "Full Stack Development",
-    "Web Development",
+    "Technical SEO",
+    "Structured Data",
   ],
   alumniOf: DeveloperDetails.education.map((edu) => ({
     "@type": "EducationalOrganization",
