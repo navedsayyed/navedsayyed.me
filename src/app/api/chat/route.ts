@@ -113,7 +113,9 @@ USER QUESTION: ${message}`;
       return Response.json(
         {
           error:
-            "Daily limit reached. Please contact Naved directly at navedas9356@gmail.com or +91 9356055279.",
+            // Email only. This string is served to anyone who trips the quota, so it is
+            // a public channel by definition — not the place for a personal number.
+            "Daily limit reached. Please email Naved directly at navedas9356@gmail.com.",
         },
         { status: 429 }
       );

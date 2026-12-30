@@ -686,7 +686,7 @@ Client Request → Rate Limiter → Gemini API → Response
      - Projects (Snap2Fix, LokalMusic, Grievance Resolver, etc.)
      - Experience (Air Force internship, COSA-GCOERC)
      - Skills (React, Next.js, React Native, Supabase, etc.)
-     - Contact details (email, phone: +91 9356055279, WhatsApp, social links)
+     - Contact details (email and social links; no phone number — the assistant repeats whatever is in its knowledge base to anyone who asks)
    - Injected into every prompt as context
    - Size: ~2,000 tokens (well within Gemini's 1M context window)
 
@@ -713,7 +713,7 @@ Client Request → Rate Limiter → Gemini API → Response
 
 6. **Error Handling:**
    - 429 errors → "I'm getting a lot of questions right now! Please try again in a bit, or reach out directly at navedas9356@gmail.com."
-   - Quota/limit errors → "Daily limit reached. Please contact Naved directly at navedas9356@gmail.com or +91 9356055279."
+   - Quota/limit errors → "Daily limit reached. Please email Naved directly at navedas9356@gmail.com."
    - Generic errors → "Something went wrong. Please try again."
 
 **API Rate Limits (Gemini Free Tier 2026):**
